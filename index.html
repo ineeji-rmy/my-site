@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>류미연 | 데이터로 에너지 산업의 문제를 푸는 사람</title>
+<meta name="description" content="류미연 - 시계열 예측, AI 자동화, 데이터 시각화를 통해 에너지 산업의 문제를 해결합니다.">
+<style>
+  :root {
+    --bg: #fafafa;
+    --bg-soft: #ffffff;
+    --text: #1a1a1a;
+    --text-soft: #55595e;
+    --accent: #2d6cdf;
+    --accent-soft: #eaf1ff;
+    --border: #e5e7eb;
+    --shadow: rgba(0, 0, 0, 0.06);
+    --header-bg: rgba(250, 250, 250, 0.78);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0f1115;
+    --bg-soft: #161922;
+    --text: #f2f3f5;
+    --text-soft: #a3a9b3;
+    --accent: #6ea3ff;
+    --accent-soft: #1c2740;
+    --border: #262b36;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --header-bg: rgba(15, 17, 21, 0.78);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115;
+      --bg-soft: #161922;
+      --text: #f2f3f5;
+      --text-soft: #a3a9b3;
+      --accent: #6ea3ff;
+      --accent-soft: #1c2740;
+      --border: #262b36;
+      --shadow: rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(15, 17, 21, 0.78);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard",
+      "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header / nav */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 16px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.06);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-right: auto;
+    margin-left: 20px;
+  }
+
+  .site-nav a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+  }
+
+  .site-nav a:hover {
+    color: var(--accent);
+  }
+
+  /* Theme toggle */
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 2px 8px var(--shadow);
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background 0.3s ease;
+  }
+
+  .theme-toggle:hover {
+    transform: scale(1.08);
+  }
+
+  .theme-toggle:active {
+    transform: scale(0.95);
+  }
+
+  /* Hero */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+  }
+
+  .hero .eyebrow {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    font-weight: 800;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .hero p.tagline {
+    font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+    color: var(--text-soft);
+    margin: 0 0 40px;
+    max-width: 520px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .hero .scroll-cue {
+    margin-top: 48px;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* Sections */
+  section {
+    padding: 80px 0;
+  }
+
+  section.alt {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+  }
+
+  .section-heading {
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+    font-weight: 800;
+    margin: 0 0 40px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Focus cards */
+  .focus-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .focus-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 22px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .focus-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px var(--shadow);
+    border-color: var(--accent);
+  }
+
+  .focus-card .icon {
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .focus-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .focus-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-soft);
+  }
+
+  /* Contact */
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-soft);
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .contact-link:hover {
+    transform: translateX(4px);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .contact-link .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-link .label {
+    font-size: 0.78rem;
+    color: var(--text-soft);
+    margin-bottom: 2px;
+  }
+
+  .contact-link .value {
+    font-weight: 600;
+    font-size: 0.98rem;
+    word-break: break-all;
+  }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 640px) {
+    .focus-grid {
+      grid-template-columns: 1fr;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .hero {
+      padding: 64px 24px;
+    }
+
+    .site-nav {
+      gap: 14px;
+      margin-left: 12px;
+    }
+
+    .site-nav a {
+      font-size: 0.82rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="맨 위로 이동">MR</a>
+      <nav class="site-nav">
+        <a href="#focus">Focus</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="다크모드 전환" title="다크모드 전환">🌙</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <span class="eyebrow">Data × Energy</span>
+    <h1>류미연</h1>
+    <p class="tagline">데이터로 에너지 산업의 문제를 푸는 사람</p>
+    <div class="scroll-cue">↓ scroll</div>
+  </section>
+
+  <section id="focus">
+    <div class="container">
+      <p class="section-title">Focus</p>
+      <h2 class="section-heading">하는 일 / 관심사</h2>
+      <div class="focus-grid">
+        <div class="focus-card">
+          <span class="icon">📈</span>
+          <h3>시계열 예측</h3>
+          <p>에너지 수요·발전 데이터를 기반으로 미래를 예측하는 모델을 설계합니다.</p>
+        </div>
+        <div class="focus-card">
+          <span class="icon">🤖</span>
+          <h3>AI 자동화</h3>
+          <p>반복적인 분석·운영 업무를 AI로 자동화해 의사결정 속도를 높입니다.</p>
+        </div>
+        <div class="focus-card">
+          <span class="icon">📊</span>
+          <h3>데이터 시각화</h3>
+          <p>복잡한 데이터를 누구나 이해할 수 있는 인사이트로 시각화합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="contact">
+    <div class="container">
+      <p class="section-title">Contact</p>
+      <h2 class="section-heading">연락처</h2>
+      <div class="contact-list">
+        <a class="contact-link" href="mailto:miyeon.ryu@ineeji.com">
+          <span class="icon">✉️</span>
+          <span>
+            <span class="label" style="display:block;">Email</span>
+            <span class="value">miyeon.ryu@ineeji.com</span>
+          </span>
+        </a>
+        <a class="contact-link" href="#" id="linkedinLink" target="_blank" rel="noopener noreferrer">
+          <span class="icon">in</span>
+          <span>
+            <span class="label" style="display:block;">LinkedIn</span>
+            <span class="value">linkedin.com/in/여기에-실제-주소-입력</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> 류미연. All rights reserved.
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById('themeToggle');
+      var stored = localStorage.getItem('theme');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        toggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      }
+
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(stored || (prefersDark ? 'dark' : 'light'));
+
+      toggle.addEventListener('click', function () {
+        var current = root.getAttribute('data-theme');
+        var next = current === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('theme', next);
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // TODO: 실제 링크드인 URL로 교체하세요.
+      document.getElementById('linkedinLink').setAttribute('href', 'https://linkedin.com/in/여기에-실제-주소-입력');
+    })();
+  </script>
+
+</body>
+</html>
