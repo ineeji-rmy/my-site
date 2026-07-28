@@ -283,6 +283,57 @@
     color: var(--text-soft);
   }
 
+  /* Projects */
+  .projects-status {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    margin: 0;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .project-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px var(--shadow);
+    border-color: var(--accent);
+  }
+
+  .project-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .project-field + .project-field {
+    margin-top: 12px;
+  }
+
+  .project-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .project-value {
+    font-size: 0.95rem;
+    color: var(--text);
+    word-break: break-word;
+  }
+
   /* Contact */
   .contact-list {
     display: flex;
@@ -362,6 +413,10 @@
     .site-nav a {
       font-size: 0.82rem;
     }
+
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 </head>
@@ -372,6 +427,7 @@
       <a href="#top" class="logo" aria-label="맨 위로 이동">MR</a>
       <nav class="site-nav">
         <a href="#focus">Focus</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </nav>
       <button class="theme-toggle" id="themeToggle" aria-label="다크모드 전환" title="다크모드 전환">🌙</button>
@@ -405,6 +461,16 @@
           <h3>계약/구매 및 벤더 관리</h3>
           <p>IT 장비·서비스 계약과 구매를 진행하고 벤더사와 협업합니다.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <p class="section-title">Projects</p>
+      <h2 class="section-heading">진행 중인 프로젝트</h2>
+      <div id="projectsContent">
+        <p class="projects-status">불러오는 중...</p>
       </div>
     </div>
   </section>
@@ -461,6 +527,66 @@
 
       // TODO: 실제 링크드인 URL로 교체하세요.
       document.getElementById('linkedinLink').setAttribute('href', 'https://linkedin.com/in/여기에-실제-주소-입력');
+    })();
+
+    (function () {
+      var container = document.getElementById('projectsContent');
+
+      function renderEmpty(message) {
+        container.textContent = message;
+      }
+
+      function renderProjects(rows) {
+        if (!rows || rows.length < 2) {
+          renderEmpty('표시할 프로젝트가 없습니다.');
+          return;
+        }
+
+        var headers = rows[0];
+        var body = rows.slice(1);
+
+        var grid = document.createElement('div');
+        grid.className = 'project-grid';
+
+        body.forEach(function (row) {
+          var card = document.createElement('div');
+          card.className = 'project-card';
+
+          headers.forEach(function (header, i) {
+            var field = document.createElement('div');
+            field.className = 'project-field';
+
+            var label = document.createElement('span');
+            label.className = 'project-label';
+            label.textContent = header;
+
+            var value = document.createElement('span');
+            value.className = 'project-value';
+            value.textContent = row[i] || '';
+
+            field.appendChild(label);
+            field.appendChild(value);
+            card.appendChild(field);
+          });
+
+          grid.appendChild(card);
+        });
+
+        container.innerHTML = '';
+        container.appendChild(grid);
+      }
+
+      fetch('/api/sheet')
+        .then(function (res) {
+          if (!res.ok) throw new Error('request failed');
+          return res.json();
+        })
+        .then(function (data) {
+          renderProjects(data.rows);
+        })
+        .catch(function () {
+          renderEmpty('프로젝트 정보를 불러오지 못했습니다.');
+        });
     })();
   </script>
 
